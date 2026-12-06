@@ -17,6 +17,8 @@ public sealed class CategoriaRepository : ICategoriaRepository
         _db.Categorias.FirstOrDefaultAsync(x => x.Id == id);
     public Task<bool> TemProdutosAsync(int id) =>
         _db.Produtos.AnyAsync(x => x.CategoriaId == id);
+    public Task<int> ContarProdutosAsync(int id) =>
+        _db.Produtos.CountAsync(x => x.CategoriaId == id);
     public async Task AdicionarAsync(Categoria categoria)
     {
         await _db.Categorias.AddAsync(categoria);

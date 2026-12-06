@@ -20,7 +20,7 @@ public sealed class ProdutoForm
     [Required(ErrorMessage = "Selecione uma categoria.")]
     [Range(1, int.MaxValue, ErrorMessage = "Selecione uma categoria.")]
     public int CategoriaId { get; set; }
-    public IEnumerable<SelectListItem> Categorias { get; set; } = new List<SelectListItem>();
+    public SelectList? Categorias { get; set; }
 
     public ProdutoRequestDto ParaDto() => new()
     {

@@ -33,6 +33,7 @@ public sealed class ProdutoService : IProdutoService
     public async Task<ProdutoResponseDto> CriarAsync(ProdutoRequestDto request)
     {
         var categoria = await ValidarAsync(request);
+        await ValidarLimiteAsync(categoria);
         var produto = new Produto
         {
             Nome = request.Nome.Trim(),
@@ -51,7 +52,9 @@ public sealed class ProdutoService : IProdutoService
     {
         var produto = await _produtos.ObterAsync(id);
         if (produto is null) return false;
-        await ValidarAsync(request);
+        var categoria = await ValidarAsync(request);
+        if (produto.CategoriaId != request.CategoriaId)
+            await ValidarLimiteAsync(categoria);
         produto.Nome = request.Nome.Trim();
         produto.Preco = request.Preco;
         produto.Quantidade = request.Quantidade;
@@ -81,6 +84,13 @@ public sealed class ProdutoService : IProdutoService
             throw new RegraNegocioException("A quantidade não pode ser negativa.");
         var categoria = await _categorias.ObterAsync(request.CategoriaId);
         return categoria ?? throw new RegraNegocioException("Selecione uma categoria existente.");
+    }
+
+    private async Task ValidarLimiteAsync(Categoria categoria)
+    {
+        var totalDeProdutos = await _categorias.ContarProdutosAsync(categoria.Id);
+        if (totalDeProdutos >= categoria.LimiteDeProdutos)
+            throw new RegraNegocioException("A categoria atingiu o limite de produtos cadastrados.");
     }
 
     private static ProdutoResponseDto ParaDto(Produto produto) =>

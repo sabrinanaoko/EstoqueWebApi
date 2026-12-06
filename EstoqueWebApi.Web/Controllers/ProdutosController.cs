@@ -70,8 +70,7 @@ public sealed class ProdutosController : Controller
 
     private async Task<ProdutoForm> PrepararAsync(ProdutoForm form)
     {
-        form.Categorias = (await _categorias.ListarAsync())
-            .Select(x => new SelectListItem(x.Nome, x.Id.ToString()));
+        form.Categorias = new SelectList(await _categorias.ListarAsync(), "Id", "Nome", form.CategoriaId);
         return form;
     }
 }

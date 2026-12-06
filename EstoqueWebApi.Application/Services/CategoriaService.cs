@@ -32,7 +32,8 @@ public sealed class CategoriaService : ICategoriaService
         {
             Nome = request.Nome.Trim(),
             Descricao = request.Descricao.Trim(),
-            Ativa = request.Ativa
+            Ativa = request.Ativa,
+            LimiteDeProdutos = request.LimiteDeProdutos
         };
         await _repositorio.AdicionarAsync(categoria);
         await _unitOfWork.CommitAsync();
@@ -44,9 +45,13 @@ public sealed class CategoriaService : ICategoriaService
         var categoria = await _repositorio.ObterAsync(id);
         if (categoria is null) return false;
         Validar(request);
+        var totalDeProdutos = await _repositorio.ContarProdutosAsync(id);
+        if (request.LimiteDeProdutos < totalDeProdutos)
+            throw new RegraNegocioException("O limite não pode ser menor que o número de produtos cadastrados na categoria.");
         categoria.Nome = request.Nome.Trim();
         categoria.Descricao = request.Descricao.Trim();
         categoria.Ativa = request.Ativa;
+        categoria.LimiteDeProdutos = request.LimiteDeProdutos;
         await _unitOfWork.CommitAsync();
         return true;
     }
@@ -70,9 +75,11 @@ public sealed class CategoriaService : ICategoriaService
             throw new RegraNegocioException("O nome da categoria deve ter até 100 caracteres.");
         if ((request.Descricao ?? string.Empty).Length > 300)
             throw new RegraNegocioException("A descrição deve ter até 300 caracteres.");
+        if (request.LimiteDeProdutos < 0)
+            throw new RegraNegocioException("O limite de produtos não pode ser negativo.");
         request.Descricao ??= string.Empty;
     }
 
     private static CategoriaResponseDto ParaDto(Categoria categoria) =>
-        new(categoria.Id, categoria.Nome, categoria.Descricao, categoria.Ativa);
+        new(categoria.Id, categoria.Nome, categoria.Descricao, categoria.Ativa, categoria.LimiteDeProdutos);
 }

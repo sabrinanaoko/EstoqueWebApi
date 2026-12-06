@@ -73,6 +73,19 @@ if (demonstracao)
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<EstoqueDbContext>();
     db.Database.EnsureCreated();
+    // Atualiza o banco de demonstração já criado sem apagar os dados existentes.
+    var conexaoDemo = db.Database.GetDbConnection();
+    conexaoDemo.Open();
+    using (var comando = conexaoDemo.CreateCommand())
+    {
+        comando.CommandText = "SELECT COUNT(*) FROM pragma_table_info('Categorias') WHERE name = 'LimiteDeProdutos'";
+        if (Convert.ToInt32(comando.ExecuteScalar()) == 0)
+        {
+            comando.CommandText = "ALTER TABLE Categorias ADD COLUMN LimiteDeProdutos INTEGER NOT NULL DEFAULT 10";
+            comando.ExecuteNonQuery();
+        }
+    }
+    conexaoDemo.Close();
     if (!db.Categorias.Any())
     {
         var informatica = new Categoria { Nome = "Informática", Descricao = "Acessórios e periféricos", Ativa = true };
@@ -89,8 +102,8 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
+    app.UseHttpsRedirection();
 }
-app.UseHttpsRedirection();
 app.UseRequestLocalization(new RequestLocalizationOptions()
     .SetDefaultCulture("pt-BR")
     .AddSupportedCultures("pt-BR")

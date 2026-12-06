@@ -13,4 +13,8 @@ public sealed class CategoriaRequestDto
 
     [Required(ErrorMessage = "Informe se a categoria está ativa.")]
     public bool Ativa { get; set; } = true;
+
+    [Required(ErrorMessage = "Informe o limite de produtos.")]
+    [Range(0, int.MaxValue, ErrorMessage = "O limite de produtos não pode ser negativo.")]
+    public int LimiteDeProdutos { get; set; } = 10;
 }

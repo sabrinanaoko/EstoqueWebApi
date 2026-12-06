@@ -14,6 +14,11 @@
         <textarea asp-for="Descricao" class="form-control"></textarea>
         <span asp-validation-for="Descricao" class="text-danger"></span>
     </div>
+    <div class="mb-3">
+        <label asp-for="LimiteDeProdutos" class="form-label">Limite de produtos</label>
+        <input asp-for="LimiteDeProdutos" class="form-control" type="number" min="0" data-val-number="Informe um número válido para o limite de produtos." data-msg-min="O limite de produtos não pode ser negativo." />
+        <span asp-validation-for="LimiteDeProdutos" class="text-danger"></span>
+    </div>
     <div class="form-check mb-3">
         <input asp-for="Ativa" class="form-check-input" />
         <label asp-for="Ativa" class="form-check-label"></label>

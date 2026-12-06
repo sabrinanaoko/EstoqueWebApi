@@ -5,12 +5,12 @@
     <a class="btn btn-primary" asp-action="Criar">Nova categoria</a>
 </div>
 <table class="table table-striped">
-    <thead><tr><th>Nome</th><th>Descrição</th><th>Ativa</th><th>Ações</th></tr></thead>
+    <thead><tr><th>Nome</th><th>Descrição</th><th>Limite de produtos</th><th>Ativa</th><th>Ações</th></tr></thead>
     <tbody>
     @foreach (var item in Model)
     {
         <tr>
-            <td>@item.Nome</td><td>@item.Descricao</td><td>@(item.Ativa ? "Sim" : "Não")</td>
+            <td>@item.Nome</td><td>@item.Descricao</td><td>@item.LimiteDeProdutos</td><td>@(item.Ativa ? "Sim" : "Não")</td>
             <td>
                 <a asp-action="Editar" asp-route-id="@item.Id">Editar</a> |
                 <a asp-action="Excluir" asp-route-id="@item.Id">Excluir</a>

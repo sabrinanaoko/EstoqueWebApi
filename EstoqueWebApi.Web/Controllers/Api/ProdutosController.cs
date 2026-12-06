@@ -6,12 +6,13 @@ using Microsoft.AspNetCore.Mvc;
 namespace EstoqueWebApi.Web.Controllers.Api;
 
 [ApiController]
-[Route("api/produtos")]
-public sealed class ProdutosApiController : ControllerBase
+[Area("Api")]
+[Route("api/[controller]")]
+public sealed class ProdutosController : ControllerBase
 {
     private readonly IProdutoService _service;
 
-    public ProdutosApiController(IProdutoService service) => _service = service;
+    public ProdutosController(IProdutoService service) => _service = service;
 
     [HttpGet]
     public async Task<IActionResult> Listar() =>
