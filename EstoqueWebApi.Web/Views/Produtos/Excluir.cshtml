@@ -1,0 +1,8 @@
+@model EstoqueWebApi.Application.DTOs.ProdutoResponseDto
+@{ ViewData["Title"] = "Excluir produto"; }
+<h1>Excluir produto</h1>
+<p>Deseja excluir o produto <strong>@Model.Nome</strong> da categoria @Model.Categoria?</p>
+<form asp-action="Excluir" asp-route-id="@Model.Id" method="post">
+    <button class="btn btn-danger" type="submit">Confirmar exclusão</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>

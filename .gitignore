@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.dotnet/
+.nuget/
+.templateengine/
+*.log
+.vs/
+.vscode/
+*.user
+*.suo
+**/.demo/

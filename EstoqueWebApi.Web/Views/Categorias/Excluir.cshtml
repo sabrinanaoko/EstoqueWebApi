@@ -1,0 +1,9 @@
+@model EstoqueWebApi.Application.DTOs.CategoriaResponseDto
+@{ ViewData["Title"] = "Excluir categoria"; }
+<h1>Excluir categoria</h1>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<p>Deseja excluir a categoria <strong>@Model.Nome</strong>?</p>
+<form asp-action="Excluir" asp-route-id="@Model.Id" method="post">
+    <button class="btn btn-danger" type="submit">Confirmar exclusão</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>

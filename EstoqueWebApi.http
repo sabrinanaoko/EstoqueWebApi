@@ -1,0 +1,32 @@
+@host = http://localhost:5123
+
+### Listar produtos
+GET {{host}}/api/produtos
+
+### Buscar produto
+GET {{host}}/api/produtos/1
+
+### Criar produto (cadastre a categoria 1 na interface antes)
+POST {{host}}/api/produtos
+Content-Type: application/json
+
+{
+  "nome": "Teclado mecânico",
+  "preco": 199.90,
+  "quantidade": 12,
+  "categoriaId": 1
+}
+
+### Atualizar produto
+PUT {{host}}/api/produtos/1
+Content-Type: application/json
+
+{
+  "nome": "Teclado mecânico compacto",
+  "preco": 179.90,
+  "quantidade": 10,
+  "categoriaId": 1
+}
+
+### Excluir produto
+DELETE {{host}}/api/produtos/1
